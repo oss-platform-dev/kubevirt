@@ -789,6 +789,20 @@ func (mr *MockVirDomainMockRecorder) GetXMLDesc(flags any) *gomock.Call {
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetXMLDesc", reflect.TypeOf((*MockVirDomain)(nil).GetXMLDesc), flags)
 }
 
+// InjectNMI mocks base method.
+func (m *MockVirDomain) InjectNMI(flags uint32) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "InjectNMI", flags)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// InjectNMI indicates an expected call of InjectNMI.
+func (mr *MockVirDomainMockRecorder) InjectNMI(flags any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "InjectNMI", reflect.TypeOf((*MockVirDomain)(nil).InjectNMI), flags)
+}
+
 // MemoryStats mocks base method.
 func (m *MockVirDomain) MemoryStats(nrStats, flags uint32) ([]libvirt.DomainMemoryStat, error) {
 	m.ctrl.T.Helper()

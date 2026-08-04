@@ -1593,6 +1593,20 @@ func (mr *MockVirtualMachineInstanceInterfaceMockRecorder) GuestOsInfo(ctx, name
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GuestOsInfo", reflect.TypeOf((*MockVirtualMachineInstanceInterface)(nil).GuestOsInfo), ctx, name)
 }
 
+// InjectNMI mocks base method.
+func (m *MockVirtualMachineInstanceInterface) InjectNMI(ctx context.Context, name string) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "InjectNMI", ctx, name)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// InjectNMI indicates an expected call of InjectNMI.
+func (mr *MockVirtualMachineInstanceInterfaceMockRecorder) InjectNMI(ctx, name any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "InjectNMI", reflect.TypeOf((*MockVirtualMachineInstanceInterface)(nil).InjectNMI), ctx, name)
+}
+
 // List mocks base method.
 func (m *MockVirtualMachineInstanceInterface) List(ctx context.Context, opts v12.ListOptions) (*v122.VirtualMachineInstanceList, error) {
 	m.ctrl.T.Helper()

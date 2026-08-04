@@ -171,6 +171,7 @@ type DomainManager interface {
 	UnfreezeVMI(*v1.VirtualMachineInstance) error
 	ResetVMI(*v1.VirtualMachineInstance) error
 	SoftRebootVMI(*v1.VirtualMachineInstance) error
+	InjectNMIVMI(*v1.VirtualMachineInstance) error
 	KillVMI(*v1.VirtualMachineInstance) error
 	DeleteVMI(*v1.VirtualMachineInstance) error
 	SignalShutdownVMI(*v1.VirtualMachineInstance) error
@@ -2104,6 +2105,23 @@ func (l *LibvirtDomainManager) SoftRebootVMI(vmi *v1.VirtualMachineInstance) err
 			log.Log.Object(vmi).Reason(err).Error("Soft rebooting the domain failed.")
 			return err
 		}
+	}
+
+	return nil
+}
+
+func (l *LibvirtDomainManager) InjectNMIVMI(vmi *v1.VirtualMachineInstance) error {
+	domName := api.VMINamespaceKeyFunc(vmi)
+	dom, err := l.virConn.LookupDomainByName(domName)
+	if err != nil {
+		log.Log.Object(vmi).Reason(err).Error("Getting the domain for inject NMI failed.")
+		return err
+	}
+
+	defer dom.Free()
+	if err = dom.InjectNMI(0); err != nil {
+		log.Log.Object(vmi).Reason(err).Error("Injecting NMI into the domain failed.")
+		return err
 	}
 
 	return nil

@@ -338,6 +338,20 @@ func (mr *MockLauncherClientMockRecorder) InjectLaunchSecret(arg0, arg1 any) *go
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "InjectLaunchSecret", reflect.TypeOf((*MockLauncherClient)(nil).InjectLaunchSecret), arg0, arg1)
 }
 
+// InjectNMIVirtualMachine mocks base method.
+func (m *MockLauncherClient) InjectNMIVirtualMachine(vmi *v1.VirtualMachineInstance) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "InjectNMIVirtualMachine", vmi)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// InjectNMIVirtualMachine indicates an expected call of InjectNMIVirtualMachine.
+func (mr *MockLauncherClientMockRecorder) InjectNMIVirtualMachine(vmi any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "InjectNMIVirtualMachine", reflect.TypeOf((*MockLauncherClient)(nil).InjectNMIVirtualMachine), vmi)
+}
+
 // KillVirtualMachine mocks base method.
 func (m *MockLauncherClient) KillVirtualMachine(vmi *v1.VirtualMachineInstance) error {
 	m.ctrl.T.Helper()

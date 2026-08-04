@@ -52,6 +52,7 @@ type VirtualMachineInstanceExpansion interface {
 	Unfreeze(ctx context.Context, name string) error
 	Reset(ctx context.Context, name string) error
 	SoftReboot(ctx context.Context, name string) error
+	InjectNMI(ctx context.Context, name string) error
 	GuestOsInfo(ctx context.Context, name string) (v1.VirtualMachineInstanceGuestAgentInfo, error)
 	UserList(ctx context.Context, name string) (v1.VirtualMachineInstanceGuestOSUserList, error)
 	FilesystemList(ctx context.Context, name string) (v1.VirtualMachineInstanceFileSystemList, error)
@@ -238,6 +239,18 @@ func (c *virtualMachineInstances) SoftReboot(ctx context.Context, name string) e
 		Resource("virtualmachineinstances").
 		Name(name).
 		SubResource("softreboot").
+		Do(ctx).
+		Error()
+}
+
+func (c *virtualMachineInstances) InjectNMI(ctx context.Context, name string) error {
+	log.Log.Infof("Inject NMI to VMI")
+	return c.GetClient().Put().
+		AbsPath(fmt.Sprintf(vmiSubresourceURL, v1.ApiStorageVersion)).
+		Namespace(c.GetNamespace()).
+		Resource("virtualmachineinstances").
+		Name(name).
+		SubResource("injectnmi").
 		Do(ctx).
 		Error()
 }

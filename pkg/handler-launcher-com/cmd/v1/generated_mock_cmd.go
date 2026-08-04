@@ -441,6 +441,26 @@ func (mr *MockCmdClientMockRecorder) InjectLaunchSecret(ctx, in any, opts ...any
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "InjectLaunchSecret", reflect.TypeOf((*MockCmdClient)(nil).InjectLaunchSecret), varargs...)
 }
 
+// InjectNMIVirtualMachine mocks base method.
+func (m *MockCmdClient) InjectNMIVirtualMachine(ctx context.Context, in *VMIRequest, opts ...grpc.CallOption) (*Response, error) {
+	m.ctrl.T.Helper()
+	varargs := []any{ctx, in}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "InjectNMIVirtualMachine", varargs...)
+	ret0, _ := ret[0].(*Response)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// InjectNMIVirtualMachine indicates an expected call of InjectNMIVirtualMachine.
+func (mr *MockCmdClientMockRecorder) InjectNMIVirtualMachine(ctx, in any, opts ...any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]any{ctx, in}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "InjectNMIVirtualMachine", reflect.TypeOf((*MockCmdClient)(nil).InjectNMIVirtualMachine), varargs...)
+}
+
 // KillVirtualMachine mocks base method.
 func (m *MockCmdClient) KillVirtualMachine(ctx context.Context, in *VMIRequest, opts ...grpc.CallOption) (*Response, error) {
 	m.ctrl.T.Helper()
@@ -1083,6 +1103,21 @@ func (m *MockCmdServer) InjectLaunchSecret(arg0 context.Context, arg1 *InjectLau
 func (mr *MockCmdServerMockRecorder) InjectLaunchSecret(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "InjectLaunchSecret", reflect.TypeOf((*MockCmdServer)(nil).InjectLaunchSecret), arg0, arg1)
+}
+
+// InjectNMIVirtualMachine mocks base method.
+func (m *MockCmdServer) InjectNMIVirtualMachine(arg0 context.Context, arg1 *VMIRequest) (*Response, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "InjectNMIVirtualMachine", arg0, arg1)
+	ret0, _ := ret[0].(*Response)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// InjectNMIVirtualMachine indicates an expected call of InjectNMIVirtualMachine.
+func (mr *MockCmdServerMockRecorder) InjectNMIVirtualMachine(arg0, arg1 any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "InjectNMIVirtualMachine", reflect.TypeOf((*MockCmdServer)(nil).InjectNMIVirtualMachine), arg0, arg1)
 }
 
 // KillVirtualMachine mocks base method.

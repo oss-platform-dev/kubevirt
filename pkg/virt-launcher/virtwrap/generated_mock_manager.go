@@ -349,6 +349,20 @@ func (mr *MockDomainManagerMockRecorder) InjectLaunchSecret(arg0, arg1 any) *gom
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "InjectLaunchSecret", reflect.TypeOf((*MockDomainManager)(nil).InjectLaunchSecret), arg0, arg1)
 }
 
+// InjectNMIVMI mocks base method.
+func (m *MockDomainManager) InjectNMIVMI(arg0 *v1.VirtualMachineInstance) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "InjectNMIVMI", arg0)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// InjectNMIVMI indicates an expected call of InjectNMIVMI.
+func (mr *MockDomainManagerMockRecorder) InjectNMIVMI(arg0 any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "InjectNMIVMI", reflect.TypeOf((*MockDomainManager)(nil).InjectNMIVMI), arg0)
+}
+
 // InterfacesStatus mocks base method.
 func (m *MockDomainManager) InterfacesStatus() []api.InterfaceStatus {
 	m.ctrl.T.Helper()
